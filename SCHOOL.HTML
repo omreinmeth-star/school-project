@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>salaama School</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5f7fb;
+    color:#115af7;
+}
+
+header{
+    background:#d40606;
+    color:#efd90f;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#f7b731;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.login-btn{
+    border:0;
+    padding:10px 18px;
+    border-radius:7px;
+    background:#f7b731;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+
+    background:
+    linear-gradient(
+        rgba(16,42,67,.85),
+        rgba(16,42,67,.55)
+    ),
+    url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    max-width:700px;
+    margin:15px 0;
+}
+
+.hero h1 span{
+    color:#f7b731;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:600px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:13px 25px;
+    background:#e8d909;
+    color:#1c5dea;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* GENERAL */
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:75px 25px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h2{
+    font-size:35px;
+    margin-top:8px;
+}
+
+.tag{
+    color:#e5a900;
+    font-weight:bold;
+    letter-spacing:2px;
+    font-size:13px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    box-shadow:0 5px 20px #00000012;
+    text-align:center;
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* COURSES */
+
+.course{
+    text-align:left;
+}
+
+.course h3{
+    color:#0d0d0b;
+}
+
+.course p{
+    color:#0e0f12;
+    margin-top:8px;
+}
+
+/* RESULTS */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 20px #00000010;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#111416;
+    color:white;
+}
+
+/* EVENTS */
+
+.events{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.event{
+    background:white;
+    padding:25px;
+    border-left:5px solid #f7b731;
+    border-radius:10px;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* VIDEO */
+
+.video-box{
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:35px;
+    align-items:center;
+}
+
+video{
+    width:100%;
+    border-radius:15px;
+}
+
+/* AUDIO */
+
+.audio{
+    background:#102a43;
+    color:white;
+    border-radius:20px;
+    max-width:1150px;
+    padding:40px;
+}
+
+audio{
+    width:100%;
+    margin-top:20px;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 20px #00000012;
+}
+
+/* FOOTER */
+
+footer{
+    background:#102a43;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000000aa;
+    z-index:200;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:420px;
+    padding:30px;
+    border-radius:15px;
+    position:relative;
+}
+
+.modal-box h2{
+    margin-bottom:8px;
+}
+
+.form{
+    display:grid;
+    gap:13px;
+    margin-top:20px;
+}
+
+.form input{
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.form button{
+    padding:13px;
+    background:#f7b731;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:28px;
+    border:0;
+    background:none;
+    cursor:pointer;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+}
+
+.switch a{
+    color:#d59600;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .nav-links a{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .cards,
+    .events,
+    .gallery,
+    .video-box{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:55px 18px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+🏫 Salaama<span>School</span>
+</div>
+
+<div class="nav-links">
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#students">Students</a>
+<a href="#courses">Courses</a>
+<a href="#results">Results</a>
+<a href="#contact">Contact</a>
+
+<button class="login-btn"
+onclick="openModal('loginModal')">
+Login
+</button>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<div id="home" class="hero">
+
+<div class="hero-content">
+
+<p class="tag">WELCOME TO SALAAMA INTERNATIONAL SCHOOL</p>
+
+<h1>
+Education Today,
+<span>Success Tomorrow.</span>
+</h1>
+
+<p>
+We provide quality education, modern learning
+and a safe environment for every student.
+</p>
+
+<a href="#courses" class="btn">
+Explore Courses
+</a>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="title">
+
+<p class="tag">ABOUT OUR SCHOOL</p>
+
+<h2>Why Choose Us?</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">🎓</div>
+
+<h3>Quality Education</h3>
+
+<p>
+Professional teachers and modern
+learning methods.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">👨‍🏫</div>
+
+<h3>Expert Teachers</h3>
+
+<p>
+Experienced teachers helping students
+reach their goals.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🏆</div>
+
+<h3>Excellent Results</h3>
+
+<p>
+We support students to achieve
+excellent academic results.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STUDENTS -->
+
+<section id="students">
+
+<div class="title">
+
+<p class="tag">STUDENT INFORMATION</p>
+
+<h2>Our Students</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">👨‍🎓</div>
+
+<h3>Primary Students</h3>
+
+<p>Grades 1 - 6</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">👩‍🎓</div>
+
+<h3>Secondary Students</h3>
+
+<p>Grades 7 - 12</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📚</div>
+
+<h3>Total Students</h3>
+
+<p>1,250+ Students</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEACHERS -->
+
+<section>
+
+<div class="title">
+
+<p class="tag">OUR TEAM</p>
+
+<h2>Teachers</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">👨‍🏫</div>
+
+<h3>Mr. Ahmed</h3>
+
+<p>Mathematics Teacher</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">👩‍🏫</div>
+
+<h3>Ms. Amina</h3>
+
+<p>English Teacher</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">👨‍🏫</div>
+
+<h3>Mr. Hassan</h3>
+
+<p>Computer Science Teacher</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section id="courses">
+
+<div class="title">
+
+<p class="tag">ACADEMIC PROGRAMS</p>
+
+<h2>Our Courses</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card course">
+
+<h3>💻 Computer Science</h3>
+
+<p>
+Programming, networking,
+cybersecurity and databases.
+</p>
+
+</div>
+
+
+<div class="card course">
+
+<h3>📐 Mathematics</h3>
+
+<p>
+Algebra, geometry, statistics
+and advanced mathematics.
+</p>
+
+</div>
+
+
+<div class="card course">
+
+<h3>📖 English</h3>
+
+<p>
+Grammar, writing, reading,
+speaking and communication.
+</p>
+
+</div>
+
+
+<div class="card course">
+
+<h3>🔬 Science</h3>
+
+<p>
+Physics, chemistry and biology.
+</p>
+
+</div>
+
+
+<div class="card course">
+
+<h3>🌍 Geography</h3>
+
+<p>
+World geography, environment
+and natural resources.
+</p>
+
+</div>
+
+
+<div class="card course">
+
+<h3>💼 Business</h3>
+
+<p>
+Accounting, economics and
+business management.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESULTS -->
+
+<section id="results">
+
+<div class="title">
+
+<p class="tag">ACADEMIC PERFORMANCE</p>
+
+<h2>Student Results</h2>
+
+</div>
+
+
+<table>
+
+<tr>
+<th>Student</th>
+<th>Subject</th>
+<th>Grade</th>
+<th>Result</th>
+</tr>
+
+<tr>
+<td>Ahmed Ali</td>
+<td>Mathematics</td>
+<td>A</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>Fatima Hassan</td>
+<td>English</td>
+<td>A</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>Mohamed Omar</td>
+<td>Computer Science</td>
+<td>B+</td>
+<td>Very Good</td>
+</tr>
+
+<tr>
+<td>Amina Yusuf</td>
+<td>Science</td>
+<td>A-</td>
+<td>Excellent</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- EVENTS -->
+
+<section>
+
+<div class="title">
+
+<p class="tag">SCHOOL CALENDAR</p>
+
+<h2>Upcoming Events</h2>
+
+</div>
+
+
+<div class="events">
+
+<div class="event">
+
+<h3>📅 Science Fair</h3>
+
+<p>September 15, 2026</p>
+
+</div>
+
+
+<div class="event">
+
+<h3>🏆 Sports Day</h3>
+
+<p>October 5, 2026</p>
+
+</div>
+
+
+<div class="event">
+
+<h3>🎓 Graduation</h3>
+
+<p>December 20, 2026</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section>
+
+<div class="title">
+
+<p class="tag">SCHOOL GALLERY</p>
+
+<h2>Our School Life</h2>
+
+</div>
+
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80">
+
+</div>
+
+</section>
+
+
+<!-- VIDEO -->
+
+<section>
+
+<div class="video-box">
+
+<div>
+
+<p class="tag">SCHOOL VIDEO</p>
+
+<h2>Discover Our School</h2>
+
+<p>
+Take a look at our learning environment
+and school activities.
+</p>
+
+</div>
+
+
+<video controls poster="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80">
+
+<source
+src="https://cdn.coverr.co/videos/coverr-a-classroom-full-of-students-1574/1080p.mp4"
+type="video/mp4">
+
+Your browser does not support video.
+
+</video>
+
+</div>
+
+</section>
+
+
+<!-- AUDIO -->
+
+<section class="audio">
+
+<p class="tag">SCHOOL AUDIO</p>
+
+<h2>Listen to Our Welcome Message 🎵</h2>
+
+<audio controls>
+
+<source
+src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+type="audio/mpeg">
+
+</audio>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact-box">
+
+<p class="tag">CONTACT US</p>
+
+<h2>Unity International School</h2>
+
+<br>
+
+<p>📍 Hargeisa, Somaliland</p>
+
+<p>📞 +252 63 0000000</p>
+
+<p>📧 info@salaamaschool.com</p>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 salaama secondary School
+</p>
+
+<p>
+Quality Education • Strong Future
+</p>
+
+</footer>
+
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeModal('loginModal')">
+×
+</button>
+
+<h2>Student Login</h2>
+
+<p>Login to your student account.</p>
+
+
+<form class="form"
+onsubmit="login(event)">
+
+<input
+id="email"
+type="email"
+placeholder="Email"
+required>
+
+
+<input
+id="password"
+type="password"
+placeholder="Password"
+required>
+
+
+<button type="submit">
+Login
+</button>
+
+</form>
+
+
+<p class="switch">
+
+Don't have an account?
+
+<a onclick="
+closeModal('loginModal');
+openModal('registerModal');
+">
+Register
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- REGISTER MODAL -->
+
+<div class="modal" id="registerModal">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeModal('registerModal')">
+×
+</button>
+
+<h2>Create Account</h2>
+
+<p>Register as a student.</p>
+
+
+<form class="form"
+onsubmit="register(event)">
+
+<input
+id="name"
+type="text"
+placeholder="Full Name"
+required>
+
+
+<input
+id="regEmail"
+type="email"
+placeholder="Email"
+required>
+
+
+<input
+id="regPassword"
+type="password"
+placeholder="Password"
+required>
+
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+
+<p class="switch">
+
+Already have an account?
+
+<a onclick="
+closeModal('registerModal');
+openModal('loginModal');
+">
+Login
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+function openModal(id){
+
+document.getElementById(id)
+.style.display="flex";
+
+}
+
+
+function closeModal(id){
+
+document.getElementById(id)
+.style.display="none";
+
+}
+
+
+/* REGISTER */
+
+function register(event){
+
+event.preventDefault();
+
+let name =
+document.getElementById("name").value;
+
+let email =
+document.getElementById("regEmail").value;
+
+let password =
+document.getElementById("regPassword").value;
+
+
+localStorage.setItem(
+"schoolUser",
+JSON.stringify({
+name:name,
+email:email,
+password:password
+})
+);
+
+
+alert(
+"Registration successful!"
+);
+
+closeModal("registerModal");
+
+openModal("loginModal");
+
+}
+
+
+/* LOGIN */
+
+function login(event){
+
+event.preventDefault();
+
+let user =
+JSON.parse(
+localStorage.getItem("schoolUser")
+);
+
+
+let email =
+document.getElementById("email").value;
+
+let password =
+document.getElementById("password").value;
+
+
+if(
+user &&
+user.email === email &&
+user.password === password
+){
+
+alert(
+"Welcome " + user.name + "!"
+);
+
+closeModal("loginModal");
+
+}else{
+
+alert(
+"Wrong email or password."
+);
+
+}
+
+}
+
+
+/* CLOSE MODAL */
+
+window.onclick=function(event){
+
+document
+.querySelectorAll(".modal")
+.forEach(function(modal){
+
+if(event.target === modal){
+
+modal.style.display="none";
+
+}
+
+});
+
+};
+
+</script>
+
+</body>
+</html>
